@@ -1,0 +1,47 @@
+{
+  "network": "Hedera Testnet",
+  "chainId": 296,
+  "operatorAccountId": "0.0.11641690",
+  "operatorEvmAddress": "0x9410be1D9c5521CDa5a434BECFb502aCC0a096c4",
+  "remainingBalanceHbar": "9.74647811",
+  "topicId": "0.0.11716662",
+  "topicCreateTxId": "0.0.11641690@1796319619.359906202",
+  "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11716662",
+  "mirrorNodeTopicApi": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11716662/messages",
+  "submittedMessages": [
+    {
+      "eventType": "AP2_PQ_MANDATE",
+      "topicId": "0.0.11716662",
+      "sequenceNumber": 1,
+      "transactionId": "0.0.11641690@1796319621.599291308",
+      "status": "SUCCESS",
+      "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11716662"
+    },
+    {
+      "eventType": "UNISWAP_DELIVERY_RECEIPT",
+      "topicId": "0.0.11716662",
+      "sequenceNumber": 2,
+      "transactionId": "0.0.11641690@1796319621.456765753",
+      "status": "SUCCESS",
+      "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11716662"
+    },
+    {
+      "eventType": "PQ_SETTLEMENT_FINALIZED",
+      "topicId": "0.0.11716662",
+      "sequenceNumber": 3,
+      "transactionId": "0.0.11641690@1796319625.785874239",
+      "status": "SUCCESS",
+      "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11716662"
+    },
+    {
+      "eventType": "SIMULATED_QDAY_BLOCKED",
+      "topicId": "0.0.11716662",
+      "sequenceNumber": 4,
+      "transactionId": "0.0.11641690@1796319626.580679900",
+      "status": "SUCCESS",
+      "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11716662"
+    }
+  ],
+  "mirrorVerifiedCount": 4,
+  "createdAt": "2026-12-03T17:40:37.985Z"
+}

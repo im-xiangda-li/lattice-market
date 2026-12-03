@@ -1,0 +1,135 @@
+{
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "rpcUrl": "https://sepolia.base.org",
+  "explorer": "https://sepolia.basescan.org",
+  "deployedAt": "2026-12-03T17:37:35.387Z",
+  "deployer": "0x9410be1D9c5521CDa5a434BECFb502aCC0a096c4",
+  "totalEthSpent": "0.00413326273938599",
+  "remainingBalanceEth": "0.01086673726061401",
+  "contracts": {
+    "f1600Helper": "0x1f966a375465ce8c952dea68a7b582ba62fbf933",
+    "MLDSA44Verifier": "0x5678d65a733ed3ae50eedf2ee3dd0dafa9b23b7c",
+    "AgentIdentityRegistry": "0xd70c25f5f0a6122511bda3dfb4039247b1e74f3c",
+    "PQCommerceEscrow": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+    "ClassicalEscrowControl": "0x951e63076df75d4ec2ea5376072e5111727e2192"
+  },
+  "deployTxHashes": {
+    "f1600Helper": "0x82e705f0120a39429c78a8efd06088e080219562a2662ad2ff4481368bb0928f",
+    "MLDSA44Verifier": "0x5cb92dca067e90d8be04ebe49b977783197008ad4979505d837df5ba747c221d",
+    "AgentIdentityRegistry": "0x0631e41d11a12c8b944c229e66970060c64d5b98d9621fb336a5de5f9057a591",
+    "PQCommerceEscrow": "0xfbfcb22fb7498c5b10159974aa0d733fdca84e00273a8b0572301b8cba30bdde",
+    "ClassicalEscrowControl": "0x93e62768d64f774012996f493d618463090440303ced03444227b26726b71143"
+  },
+  "pkBlobs": {
+    "sellerPq": {
+      "address": "0x667dc7af1dcbd4744fb00724d0dd91bd38413519",
+      "txHash": "0xcbda6bc7c3642076cdabb54e5d1afa310ff15dc794206294b8a59e4590d8e188",
+      "codeHash": "0x9bdaaf6d8c6dba3a29615d2eaea452190afda443b5542456f04c836c67b94328",
+      "pkTrHash": "0xa49ff16e6f2d52d4723663c6d035b243c239dc296e461ed1a013aa39cd72d61c",
+      "gasUsed": "4434469"
+    },
+    "verifierPq": {
+      "address": "0x562e75292162ce9a9efc4ccf4a7db67d2574d8e6",
+      "txHash": "0xb9d01f1b6f141f70c2b1a60c3c4ea76fd97ed4ee3b8723ba7e4d5ad5cef71cbc",
+      "codeHash": "0xbbf92cd5b0234c2eb3988c07eb6635a46bb2a5a312290080382254af7a0dc411",
+      "pkTrHash": "0xe0f8bd28ce66a849f95be193a07ae35c291ceeaa9225c55de1d12827e273dd78",
+      "gasUsed": "4434469"
+    }
+  },
+  "agents": {
+    "buyer": {
+      "agentId": 1,
+      "address": "0xD763F3348788813638E626541467B6a8EdDE84dB",
+      "ensName": "buyer.latticemarket2026.eth"
+    },
+    "sellerPq": {
+      "agentId": 2,
+      "address": "0x74F2a75b46593fdf0698838a7Dfd2Cf61661d499",
+      "ensName": "seller-pq.latticemarket2026.eth"
+    },
+    "verifier": {
+      "agentId": 3,
+      "address": "0x963acF88353ec065D4E0AFcE840039ec224b487b",
+      "ensName": "verifier.latticemarket2026.eth"
+    },
+    "qdayAttacker": {
+      "address": "0xD23D597F81A400278c7e39757FC87caEc2b9988A"
+    }
+  },
+  "gasBenchmarks": {
+    "f1600Helper": "4716328",
+    "MLDSA44Verifier": "5175028",
+    "AgentIdentityRegistry": "1021444",
+    "PQCommerceEscrow": "2316658",
+    "ClassicalEscrowControl": "375603",
+    "sellerPkBlob": "4434469",
+    "verifierPkBlob": "4434469",
+    "sellerCutoverToPQ": "1395257",
+    "verifierCutoverToPQ": "1393828",
+    "fundJob": "349282",
+    "submitDelivery": "107342",
+    "settleWithPQ": "1514664"
+  },
+  "liveTransactions": {
+    "sellerCutoverToPQ": {
+      "txHash": "0x662e3dbc1263c8a6942f7f5b366dee853e93ff6b5fef529e624815aa229f3489",
+      "url": "https://sepolia.basescan.org/tx/0x662e3dbc1263c8a6942f7f5b366dee853e93ff6b5fef529e624815aa229f3489"
+    },
+    "verifierCutoverToPQ": {
+      "txHash": "0x21b203dccdaa0ca6371a619079e2ccc03c6d25780798a98ecaeda80f189859f2",
+      "url": "https://sepolia.basescan.org/tx/0x21b203dccdaa0ca6371a619079e2ccc03c6d25780798a98ecaeda80f189859f2"
+    },
+    "fundJob": {
+      "txHash": "0xfb303b3eb58191e7d443e3eb62ac3cdd51bd631725d8dc1772d8691f5c6f9d04",
+      "url": "https://sepolia.basescan.org/tx/0xfb303b3eb58191e7d443e3eb62ac3cdd51bd631725d8dc1772d8691f5c6f9d04"
+    },
+    "submitDelivery": {
+      "txHash": "0x93cf5381cab95fd73366422a246bfb9caf9b660f78a7f60fc0e9136df068d279",
+      "url": "https://sepolia.basescan.org/tx/0x93cf5381cab95fd73366422a246bfb9caf9b660f78a7f60fc0e9136df068d279"
+    },
+    "settleWithPQ": {
+      "txHash": "0x785ff4059d3235a4fc3c75b2ca196562b9f00ca3455496b0000e6d16d3fdca16",
+      "url": "https://sepolia.basescan.org/tx/0x785ff4059d3235a4fc3c75b2ca196562b9f00ca3455496b0000e6d16d3fdca16"
+    },
+    "classicalQDayDrain": {
+      "txHash": "0xa4c0baa368c0260dcf09549d24057642d5031f64d25ba75ae2a3cec60de148c6",
+      "url": "https://sepolia.basescan.org/tx/0xa4c0baa368c0260dcf09549d24057642d5031f64d25ba75ae2a3cec60de148c6"
+    },
+    "pqQDayBlocked": {
+      "txHash": "0xead32e0b71a3ca7f62b5d12299cd61b3974c41a015d60fe4b012cec0c109af3c",
+      "status": "reverted",
+      "revertReason": "LegacyAuthorityRevoked",
+      "url": "https://sepolia.basescan.org/tx/0xead32e0b71a3ca7f62b5d12299cd61b3974c41a015d60fe4b012cec0c109af3c"
+    }
+  },
+  "uniswapReport": {
+    "schema": "latticemarket.uniswap-v3-risk-report.v1",
+    "source": "uniswap-v3-mainnet-rpc",
+    "rpcEndpoint": "https://ethereum-rpc.publicnode.com",
+    "poolKey": "USDC-WETH-500",
+    "poolLabel": "Uniswap v3 USDC / WETH (0.05%)",
+    "poolAddress": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "chainId": 1,
+    "blockNumber": "26551154",
+    "token0Address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "token1Address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "token0Symbol": "USDC",
+    "token1Symbol": "WETH",
+    "sqrtPriceX96": "1979195920155206987623797843512362",
+    "tick": 202527,
+    "tickSpacing": 10,
+    "activeLiquidityRaw": "1077972941589391103",
+    "feeRaw": 500,
+    "feeBps": 5,
+    "feeProtocol": 68,
+    "observationIndex": 408,
+    "observationCardinality": 723,
+    "unlocked": true,
+    "spotPrice": "1602.4393",
+    "quoteUnit": "USDC / WETH",
+    "depthTier": "INSTITUTIONAL_DEEP",
+    "riskScore": 100,
+    "executionStatus": "LOW_SLIPPAGE_EXECUTION_READY"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "network": "Ethereum Sepolia (ENSv2)",
+  "chainId": 11155111,
+  "domain": "latticemarket2026.eth",
+  "parentNode": "0x3861bfd6ea76a34f834da2445586ea085d8d4fecf47be58fe821e947f249af66",
+  "contracts": {
+    "ROOT_REGISTRY": "0x2553c09be6447beffdb86fa622ad41fb8f77a91e",
+    "ETH_REGISTRY": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+    "ETH_REGISTRAR": "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+    "VERIFIABLE_FACTORY": "0xda70306c98e97ece36f997a21368e53298572991",
+    "USER_REGISTRY_IMPL": "0x9BD8a88719068D09ecee662f36C0E3856708366a",
+    "PERMISSIONED_RESOLVER_IMPL": "0x115eb53F0c60696633855F90b138178Fb40b2b2C",
+    "PAYMENT_TOKEN_USDC": "0x240b0316Df57887DBBE58b586508b19e633a14aa",
+    "latticeSubregistry": "0x54c8f2b1418ebFB67872033960037c23cd686ca8",
+    "latticeResolver": "0x1d95eD54914854b1441843456B7e938Ab2E34097"
+  },
+  "owner": "0x9410be1D9c5521CDa5a434BECFb502aCC0a096c4",
+  "deploySubregistryTxHash": "0x7d3717373d4132a6ea71527a4e39c514d175e4f5b72218e8c9d344a12a3cd1fc",
+  "deployResolverTxHash": "0x1416f948a0f8ea2f34c5721e2cacfb987e9d15381fafed7d1ab5fd306d58d427",
+  "commitTxHash": "0x1f173718e9fb877809c2c57f15983984576d6d36b8f4d4bfeac4605b1d442936",
+  "registerTxHash": "0x25539953daeb675e5a6075587bc60f4e83fd151ff63b44dd911aad6c45d6644e",
+  "sepoliaEtherscanRegisterTx": "https://sepolia.etherscan.io/tx/0x25539953daeb675e5a6075587bc60f4e83fd151ff63b44dd911aad6c45d6644e",
+  "totalEthSpent": "0.00000005815041843",
+  "remainingBalanceEth": "0.034990267825170175",
+  "subnames": [
+    {
+      "name": "buyer.latticemarket2026.eth",
+      "label": "buyer",
+      "node": "0x05662dca4951229ee7b609b49c9021a25cdb8ab3765e6e35abff9e53d71e252c",
+      "resolvedAddress": "0xD763F3348788813638E626541467B6a8EdDE84dB",
+      "resolver": "0x1d95eD54914854b1441843456B7e938Ab2E34097",
+      "subnameTxHash": "0x2a89dad69f36f0c178d6260fa0aa6c21a8397bfd67d3259f83c8965ad0ea7e58",
+      "sepoliaEtherscanTx": "https://sepolia.etherscan.io/tx/0x2a89dad69f36f0c178d6260fa0aa6c21a8397bfd67d3259f83c8965ad0ea7e58",
+      "records": {
+        "description": "LatticeMarket Autonomous Buyer Agent — enforces PQEnforcedPolicy and signs AP2 ML-DSA-44 mandates",
+        "agent.role": "BUYER",
+        "agent.service": "AUTONOMOUS_DEFI_TREASURY_BUYER",
+        "agent.pqMode": "PQ_ENFORCED",
+        "agent.priceHbar": "0",
+        "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+        "agent.escrowHedera": "READY_FOR_HEDERA_TOPUP",
+        "agent.hcsTopic": "0.0.11716662",
+        "url": "https://im-xiangda-li.github.io/lattice-market/"
+      }
+    },
+    {
+      "name": "seller-pq.latticemarket2026.eth",
+      "label": "seller-pq",
+      "node": "0x6ef1718e98d32d2577c1cfdf770049bf3d7e26145036423c3a57b07d6d599af0",
+      "resolvedAddress": "0x74F2a75b46593fdf0698838a7Dfd2Cf61661d499",
+      "resolver": "0x1d95eD54914854b1441843456B7e938Ab2E34097",
+      "subnameTxHash": "0x2110963874ce55285e5061121f58f471ce73862e9cb3b96752c0b5c9af1a80da",
+      "sepoliaEtherscanTx": "https://sepolia.etherscan.io/tx/0x2110963874ce55285e5061121f58f471ce73862e9cb3b96752c0b5c9af1a80da",
+      "records": {
+        "description": "LatticeMarket PQ Seller Agent A — delivers live Uniswap v3 pool risk intelligence under FIPS 204 ML-DSA-44",
+        "agent.role": "SELLER",
+        "agent.service": "UNISWAP_V3_POOL_RISK_INTELLIGENCE",
+        "agent.pqMode": "PQ_ENFORCED",
+        "agent.priceHbar": "0.15",
+        "agent.pkBlob": "0x667dc7af1dcbd4744fb00724d0dd91bd38413519",
+        "agent.pkCodeHash": "0x9bdaaf6d8c6dba3a29615d2eaea452190afda443b5542456f04c836c67b94328",
+        "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+        "agent.hcsTopic": "0.0.11716662",
+        "url": "https://im-xiangda-li.github.io/lattice-market/"
+      }
+    },
+    {
+      "name": "seller-legacy.latticemarket2026.eth",
+      "label": "seller-legacy",
+      "node": "0x2c8f47a093a97c5e56618107a6a92d7645a435b04eac81f7273baa52a59ba9e1",
+      "resolvedAddress": "0x000000000000000000000000000000000000dEaD",
+      "resolver": "0x1d95eD54914854b1441843456B7e938Ab2E34097",
+      "subnameTxHash": "0x2e4293284652d1dfba059982b51811256d49e24df73a25f870639aaa2431a56e",
+      "sepoliaEtherscanTx": "https://sepolia.etherscan.io/tx/0x2e4293284652d1dfba059982b51811256d49e24df73a25f870639aaa2431a56e",
+      "records": {
+        "description": "Legacy ECDSA Seller Agent B — undercuts price (0.12 HBAR) but lacks PQ enforcement; autonomously rejected by Buyer PQEnforcedPolicy",
+        "agent.role": "SELLER",
+        "agent.service": "UNISWAP_V3_POOL_RISK_INTELLIGENCE",
+        "agent.pqMode": "LEGACY_ECDSA",
+        "agent.priceHbar": "0.12",
+        "agent.pkBlob": "NONE",
+        "agent.pkCodeHash": "NONE",
+        "agent.hcsTopic": "0.0.11716662"
+      }
+    },
+    {
+      "name": "verifier.latticemarket2026.eth",
+      "label": "verifier",
+      "node": "0x865e1832458ee6e4d242532b72bfd8786da62bc0e5988705bf3f23aba4182b0c",
+      "resolvedAddress": "0x963acF88353ec065D4E0AFcE840039ec224b487b",
+      "resolver": "0x1d95eD54914854b1441843456B7e938Ab2E34097",
+      "subnameTxHash": "0x2cd181c95f243e94e766624c8a675f0594549b4415fdb4bf5e53ce35f7c51330",
+      "sepoliaEtherscanTx": "https://sepolia.etherscan.io/tx/0x2cd181c95f243e94e766624c8a675f0594549b4415fdb4bf5e53ce35f7c51330",
+      "records": {
+        "description": "LatticeMarket PQ Verifier Agent — audits Uniswap deliverable determinism and releases escrow via on-chain ML-DSA-44 verification",
+        "agent.role": "VERIFIER",
+        "agent.service": "PQ_DELIVERY_AUDITOR",
+        "agent.pqMode": "PQ_ENFORCED",
+        "agent.priceHbar": "0.01",
+        "agent.pkBlob": "0x562e75292162ce9a9efc4ccf4a7db67d2574d8e6",
+        "agent.pkCodeHash": "0xbbf92cd5b0234c2eb3988c07eb6635a46bb2a5a312290080382254af7a0dc411",
+        "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+        "agent.hcsTopic": "0.0.11716662",
+        "url": "https://im-xiangda-li.github.io/lattice-market/"
+      }
+    }
+  ],
+  "registeredAt": "2026-12-03T17:54:53.829Z"
+}
