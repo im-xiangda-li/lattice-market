@@ -82,9 +82,9 @@ async function main() {
 
   // 1. Create 3 distinct funded Hedera Testnet accounts (Buyer, Seller A, Verifier) + Attacker
   console.log("[hedera-testnet] 1. Creating 3 distinct funded Hedera Testnet agent accounts (Buyer, Seller A, Verifier)...");
-  const buyerAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 2.0);
-  const sellerAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 4.0);
-  const verifierAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 4.0);
+  const buyerAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 3.0);
+  const sellerAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 5.5);
+  const verifierAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 5.5);
   const attackerAcct = await createFundedHederaAgentAccount(opInfo.accountId, deployerPk, 0.2);
 
   console.log(`  Buyer Agent:    ${buyerAcct.accountId} (${buyerAcct.evmAddress})`);
@@ -111,18 +111,22 @@ async function main() {
   const escrowAddr = deployed.addresses.PQCommerceEscrow;
   const classicalAddr = deployed.addresses.ClassicalEscrowControl;
 
-  // 3. Deploy Verifier & Seller A 20,545B pkBlobs
+  // 3. Deploy Seller A & Verifier 20,545B pkBlobs
   console.log("[hedera-testnet] 3. Generating FIPS 204 ML-DSA-44 keys & deploying 20,545B pkBlobs on Hedera HSCS...");
   const buyerPq = generateAgentPQIdentity();
   const sellerPq = generateAgentPQIdentity();
   const verifierPq = generateAgentPQIdentity();
 
+  const sellerBlob = await deployRawDataContract(deployerW, publicClient, sellerPq.blob, {
+    label: "hedera-sellerPkBlob",
+  });
   const verifierBlob = await deployRawDataContract(deployerW, publicClient, verifierPq.blob, {
     label: "hedera-verifierPkBlob",
   });
+  console.log(`  sellerPkBlob=${sellerBlob.address} (${sellerBlob.gasUsed} gas)`);
   console.log(`  verifierPkBlob=${verifierBlob.address} (${verifierBlob.gasUsed} gas)`);
 
-  // 4. Register 3 agents from their own independent Hedera accounts & run real ML-DSA-44 cutoverToPQ for Verifier
+  // 4. Register 3 agents from their own independent Hedera accounts & run real ML-DSA-44 cutoverToPQ for Seller A and Verifier
   console.log("[hedera-testnet] 4. Registering independent agent accounts & executing real ML-DSA-44 cutoverToPQ...");
   await publicClient.waitForTransactionReceipt({
     hash: await buyerW.writeContract({
@@ -149,6 +153,22 @@ async function main() {
     }),
   });
 
+  const sellerPop = await publicClient.readContract({
+    address: regAddr,
+    abi: AgentIdentityRegistry.abi,
+    functionName: "computePopDigest",
+    args: [2n, sellerW.account.address, sellerBlob.address, sellerBlob.codeHash, sellerPq.pkTrHash],
+  });
+  const sellerPopSig = signMLDSA44(sellerPq.secretKey, sellerPop);
+  const sellerCutoverTx = await sellerW.writeContract({
+    address: regAddr,
+    abi: AgentIdentityRegistry.abi,
+    functionName: "cutoverToPQ",
+    args: [2n, sellerBlob.address, sellerPq.pkTrHash, sellerPopSig.signatureHex],
+  });
+  const sellerCutoverRcpt = await publicClient.waitForTransactionReceipt({ hash: sellerCutoverTx });
+  console.log(`  Hedera HSCS Seller A real ML-DSA-44 cutoverToPQ PASSED (gas=${sellerCutoverRcpt.gasUsed}, tx=${sellerCutoverTx})`);
+
   const verifierPop = await publicClient.readContract({
     address: regAddr,
     abi: AgentIdentityRegistry.abi,
@@ -163,7 +183,7 @@ async function main() {
     args: [3n, verifierBlob.address, verifierPq.pkTrHash, verifierPopSig.signatureHex],
   });
   const verifierCutoverRcpt = await publicClient.waitForTransactionReceipt({ hash: verifierCutoverTx });
-  console.log(`  Hedera HSCS real ML-DSA-44 cutoverToPQ PASSED (gas=${verifierCutoverRcpt.gasUsed}, tx=${verifierCutoverTx})`);
+  console.log(`  Hedera HSCS Verifier real ML-DSA-44 cutoverToPQ PASSED (gas=${verifierCutoverRcpt.gasUsed}, tx=${verifierCutoverTx})`);
 
   // 5. Execute LIVE 4-Actor Autonomous Deal on Hedera HSCS (0.10 HBAR -> 0.09 HBAR Seller A + 0.01 HBAR Verifier)
   console.log("[hedera-testnet] 5. Executing live autonomous commerce deal (0.10 HBAR -> 0.09 Seller + 0.01 Verifier)...");
@@ -176,11 +196,15 @@ async function main() {
   const latestBlock = await publicClient.getBlock();
   const deadline = latestBlock.timestamp + 3600n;
 
+  // Note on Hedera HSCS unit semantics: JSON-RPC tx.value is in weibars (10^18 = 1 HBAR),
+  // while Solidity msg.value & address.call{value} operate in tinybars (10^8 = 1 HBAR).
+  // So 0.10 HBAR -> tx.value = parseEther("0.10"), Solidity msg.value = 10_000_000 tinybars,
+  // and 0.01 HBAR verifierFee = 1_000_000 tinybars.
   const fundTx = await buyerW.writeContract({
     address: escrowAddr,
     abi: PQCommerceEscrow.abi,
     functionName: "createAndFundJob",
-    args: [1n, 2n, 3n, deal.agreementHash, parseEther("0.01"), deadline],
+    args: [1n, 2n, 3n, deal.agreementHash, 1_000_000n, deadline],
     value: parseEther("0.10"),
   });
   const fundRcpt = await publicClient.waitForTransactionReceipt({ hash: fundTx });
@@ -233,7 +257,7 @@ async function main() {
       address: escrowAddr,
       abi: PQCommerceEscrow.abi,
       functionName: "createAndFundJob",
-      args: [1n, 2n, 3n, keccak256(toBytes("HEDERA_QDAY_JOB_2")), parseEther("0.01"), deadline],
+      args: [1n, 2n, 3n, keccak256(toBytes("HEDERA_QDAY_JOB_2")), 1_000_000n, deadline],
       value: parseEther("0.05"),
     }),
   });
@@ -301,6 +325,13 @@ async function main() {
     contracts: deployed.addresses,
     deployTxHashes: deployed.txHashes,
     pkBlobs: {
+      sellerPq: {
+        address: sellerBlob.address,
+        txHash: sellerBlob.txHash,
+        codeHash: sellerBlob.codeHash,
+        pkTrHash: sellerPq.pkTrHash,
+        gasUsed: sellerBlob.gasUsed.toString(),
+      },
       verifierPq: {
         address: verifierBlob.address,
         txHash: verifierBlob.txHash,
@@ -339,13 +370,16 @@ async function main() {
     },
     gasBenchmarks: {
       ...deployed.gasReport,
+      sellerPkBlob: sellerBlob.gasUsed.toString(),
       verifierPkBlob: verifierBlob.gasUsed.toString(),
+      sellerCutoverToPQ: sellerCutoverRcpt.gasUsed.toString(),
       verifierCutoverToPQ: verifierCutoverRcpt.gasUsed.toString(),
       fundJob: fundRcpt.gasUsed.toString(),
       submitDelivery: deliverRcpt.gasUsed.toString(),
       settleWithPQ: settleRcpt.gasUsed.toString(),
     },
     liveTransactions: {
+      sellerCutoverToPQ: { txHash: sellerCutoverTx, url: `${HASHSCAN}/transaction/${sellerCutoverTx}` },
       verifierCutoverToPQ: { txHash: verifierCutoverTx, url: `${HASHSCAN}/transaction/${verifierCutoverTx}` },
       fundJob: { txHash: fundTx, url: `${HASHSCAN}/transaction/${fundTx}` },
       submitDelivery: { txHash: deliverTx, url: `${HASHSCAN}/transaction/${deliverTx}` },

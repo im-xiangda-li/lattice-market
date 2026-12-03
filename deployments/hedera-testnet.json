@@ -1,0 +1,144 @@
+{
+  "network": "Hedera Testnet",
+  "chainId": 296,
+  "rpcUrl": "https://testnet.hashio.io/api",
+  "explorer": "https://hashscan.io/testnet",
+  "operatorAccountId": "0.0.11641690",
+  "deployer": "0x9410be1D9c5521CDa5a434BECFb502aCC0a096c4",
+  "remainingBalanceHbar": 78.59382039,
+  "hcsTopicId": "0.0.11716662",
+  "hcsSettlementSeq": 5,
+  "hcsSettlementTxId": "0.0.11641690@1796339726.706855481",
+  "contracts": {
+    "f1600Helper": "0x1f966a375465ce8c952dea68a7b582ba62fbf933",
+    "MLDSA44Verifier": "0x5678d65a733ed3ae50eedf2ee3dd0dafa9b23b7c",
+    "AgentIdentityRegistry": "0xd70c25f5f0a6122511bda3dfb4039247b1e74f3c",
+    "PQCommerceEscrow": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+    "ClassicalEscrowControl": "0x951e63076df75d4ec2ea5376072e5111727e2192"
+  },
+  "pkBlobs": {
+    "sellerPq": {
+      "address": "0x934da276670b12a6956cd309b65733cbba7c29b2",
+      "txHash": "0xb74214fb88f0f864c72f14cda5708f2edcb948574f52bb7b9ae88b43d21b4692",
+      "codeHash": "0xf686b56bbfc40132f3d576ce41d184f5d4a505a884286cc720ff594c8b698f24",
+      "pkTrHash": "0x0cd8647cdb4a22c8350f032014bdc6bdf543e1963cb92662b8665eb70e418267",
+      "gasUsed": "4434349"
+    },
+    "verifierPq": {
+      "address": "0x667dc7af1dcbd4744fb00724d0dd91bd38413519",
+      "txHash": "0x13e9e78de08555a216d88ae3215a977be8819d271274a9120e17ed8165eaa470",
+      "codeHash": "0xeb39a734bb5e6a7a2c7d05aeca2df79e91be5462c17424f264ced7d2ab77341e",
+      "pkTrHash": "0x364104f95899ee34ec16ac07042ce3aebb9ca4f88fee99c8f6ffca0cdba84b02",
+      "gasUsed": "4434349"
+    }
+  },
+  "agents": {
+    "buyer": {
+      "agentId": 4,
+      "accountId": "0.0.11720290",
+      "address": "0xabccf8f243c171995445d9fe0f779b0e560278e2",
+      "ensName": "buyer.latticemarket2026.eth",
+      "hashscanUrl": "https://hashscan.io/testnet/account/0.0.11720290"
+    },
+    "sellerPq": {
+      "agentId": 5,
+      "accountId": "0.0.11720291",
+      "address": "0x255da36a9740f820fc2118afccd0eb9a30fe37dc",
+      "ensName": "seller-pq.latticemarket2026.eth",
+      "hashscanUrl": "https://hashscan.io/testnet/account/0.0.11720291"
+    },
+    "verifier": {
+      "agentId": 6,
+      "accountId": "0.0.11720292",
+      "address": "0x4852b67e5aeea3a4f4e520270fdb0e592deaf72e",
+      "ensName": "verifier.latticemarket2026.eth",
+      "hashscanUrl": "https://hashscan.io/testnet/account/0.0.11720292"
+    },
+    "qdayAttacker": {
+      "accountId": "0.0.11720293",
+      "address": "0x4605f7f61343dcfc677690667c94a69b70451efb",
+      "hashscanUrl": "https://hashscan.io/testnet/account/0.0.11720293"
+    }
+  },
+  "gasBenchmarks": {
+    "sellerPkBlob": "4434349",
+    "verifierPkBlob": "4434349",
+    "sellerCutoverToPQ": "1392673",
+    "verifierCutoverToPQ": "1392923",
+    "fundJob": "349258",
+    "submitDelivery": "107342",
+    "settleWithPQ": "1514619"
+  },
+  "liveTransactions": {
+    "sellerCutoverToPQ": {
+      "txHash": "0x3d2e1efe2eceeb5809c613211d7b36d83ade0f283d2f2882658b8d1df922acd6",
+      "url": "https://hashscan.io/testnet/transaction/0x3d2e1efe2eceeb5809c613211d7b36d83ade0f283d2f2882658b8d1df922acd6"
+    },
+    "verifierCutoverToPQ": {
+      "txHash": "0xda94efc60dc6fdd1993e80a1fd44c9f634121ba43b970cb04ed1fe3e51f2a02b",
+      "url": "https://hashscan.io/testnet/transaction/0xda94efc60dc6fdd1993e80a1fd44c9f634121ba43b970cb04ed1fe3e51f2a02b"
+    },
+    "fundJob": {
+      "txHash": "0x88681b5d5b9d5a710d48a1253e0e0ac8dac5d6ea0b5a1e12e2f85e1478594cc5",
+      "url": "https://hashscan.io/testnet/transaction/0x88681b5d5b9d5a710d48a1253e0e0ac8dac5d6ea0b5a1e12e2f85e1478594cc5"
+    },
+    "submitDelivery": {
+      "txHash": "0x0cd169ba90e154a1ee76cd59badbb5caa5b0dbba77f5090598dd3c496a8c1836",
+      "url": "https://hashscan.io/testnet/transaction/0x0cd169ba90e154a1ee76cd59badbb5caa5b0dbba77f5090598dd3c496a8c1836"
+    },
+    "settleWithPQ": {
+      "txHash": "0x706a5016235fc9b7c8eaff9d83fae243d6365ad20722bfff58eb73bcfe23d6df",
+      "url": "https://hashscan.io/testnet/transaction/0x706a5016235fc9b7c8eaff9d83fae243d6365ad20722bfff58eb73bcfe23d6df"
+    },
+    "classicalQDayDrain": {
+      "txHash": "0xcde4ae402b6deaa668cf5506813fd3f4b055b08458f7119776fba1f6a5dff21c",
+      "url": "https://hashscan.io/testnet/transaction/0xcde4ae402b6deaa668cf5506813fd3f4b055b08458f7119776fba1f6a5dff21c"
+    },
+    "pqQDayBlocked": {
+      "txHash": "0xb86c2d07da6f2606db56959bc54b32559614f6f1210b3f18e4a1514b8ca583de",
+      "status": "reverted",
+      "revertReason": "LegacyAuthorityRevoked",
+      "url": "https://hashscan.io/testnet/transaction/0xb86c2d07da6f2606db56959bc54b32559614f6f1210b3f18e4a1514b8ca583de"
+    }
+  },
+  "economicLedger": {
+    "sellerExternalRevenueHbar": 0.1,
+    "sellerVerificationInputCostHbar": 0.01,
+    "sellerNetEarningsHbar": 0.09,
+    "verifierAttestationRevenueHbar": 0.01,
+    "onChainSellerEarnedTinybars": "10000000",
+    "onChainSellerSpentTinybars": "1000000",
+    "onChainVerifierEarnedTinybars": "1000000",
+    "externalCounterpartyVerified": true
+  },
+  "uniswapReport": {
+    "schema": "latticemarket.uniswap-v3-risk-report.v1",
+    "source": "uniswap-v3-mainnet-rpc",
+    "rpcEndpoint": "https://ethereum-rpc.publicnode.com",
+    "poolKey": "USDC-WETH-500",
+    "poolLabel": "Uniswap v3 USDC / WETH (0.05%)",
+    "poolAddress": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "chainId": 1,
+    "blockNumber": "26552839",
+    "token0Address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "token1Address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "token0Symbol": "USDC",
+    "token1Symbol": "WETH",
+    "sqrtPriceX96": "1964853004059058193245349684619454",
+    "tick": 202382,
+    "tickSpacing": 10,
+    "activeLiquidityRaw": "1284613136380874697",
+    "feeRaw": 500,
+    "feeBps": 5,
+    "feeProtocol": 68,
+    "observationIndex": 46,
+    "observationCardinality": 723,
+    "unlocked": true,
+    "spotPrice": "1625.9194",
+    "quoteUnit": "USDC / WETH",
+    "depthTier": "INSTITUTIONAL_DEEP",
+    "riskScore": 100,
+    "executionStatus": "LOW_SLIPPAGE_EXECUTION_READY"
+  },
+  "deployedAt": "2026-12-03T23:15:34.778Z"
+}

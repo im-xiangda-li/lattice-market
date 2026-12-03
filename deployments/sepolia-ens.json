@@ -38,9 +38,10 @@
         "agent.pqMode": "PQ_ENFORCED",
         "agent.priceHbar": "0",
         "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
-        "agent.escrowHedera": "READY_FOR_HEDERA_TOPUP",
+        "agent.escrowHedera": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
         "agent.hcsTopic": "0.0.11716662",
-        "url": "https://im-xiangda-li.github.io/lattice-market/"
+        "url": "https://im-xiangda-li.github.io/lattice-market/",
+        "agent.hederaAccount": "0.0.11720290"
       }
     },
     {
@@ -61,7 +62,10 @@
         "agent.pkCodeHash": "0x9bdaaf6d8c6dba3a29615d2eaea452190afda443b5542456f04c836c67b94328",
         "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
         "agent.hcsTopic": "0.0.11716662",
-        "url": "https://im-xiangda-li.github.io/lattice-market/"
+        "url": "https://im-xiangda-li.github.io/lattice-market/",
+        "agent.escrowHedera": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+        "agent.hederaAccount": "0.0.11720291",
+        "agent.hederaPkBlob": "0x934da276670b12a6956cd309b65733cbba7c29b2"
       }
     },
     {
@@ -101,9 +105,14 @@
         "agent.pkCodeHash": "0xbbf92cd5b0234c2eb3988c07eb6635a46bb2a5a312290080382254af7a0dc411",
         "agent.escrowBaseSepolia": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
         "agent.hcsTopic": "0.0.11716662",
-        "url": "https://im-xiangda-li.github.io/lattice-market/"
+        "url": "https://im-xiangda-li.github.io/lattice-market/",
+        "agent.escrowHedera": "0xf39f8dffc6e3cd401e39171e5dcaa03d6c06594a",
+        "agent.hederaAccount": "0.0.11720292",
+        "agent.hederaPkBlob": "0x667dc7af1dcbd4744fb00724d0dd91bd38413519"
       }
     }
   ],
-  "registeredAt": "2026-12-03T17:54:53.829Z"
+  "registeredAt": "2026-12-03T17:54:53.829Z",
+  "hederaSyncTxHash": "0xe89643e0e8e867cd9a47790c70a32e39a2e2c6a5921e53bc3c6b5fd1ee93f6bb",
+  "hederaSyncedAt": "2026-12-03T23:16:02.084Z"
 }

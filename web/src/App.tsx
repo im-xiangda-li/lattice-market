@@ -13,6 +13,7 @@ import {
   verifyUniswapPoolReport,
 } from "@uniswap-telemetry";
 import baseDeployment from "@deployments/base-sepolia.json";
+import hederaDeployment from "@deployments/hedera-testnet.json";
 import hederaHcs from "@deployments/hedera-hcs.json";
 import sepoliaEns from "@deployments/sepolia-ens.json";
 import {
@@ -301,11 +302,11 @@ export default function App() {
 
         <div className="metric-grid">
           <div className="metric-card">
-            <div className="metric-label">On-Chain PQ Settlement</div>
+            <div className="metric-label">Hedera HSCS PQ Settle</div>
             <div className="metric-value">
-              {Number(baseDeployment.gasBenchmarks.settleWithPQ).toLocaleString()} gas
+              {Number(hederaDeployment.gasBenchmarks.settleWithPQ).toLocaleString()} gas
             </div>
-            <div className="metric-note">Real Cancun MLDSA44Verifier · 67% amortized savings</div>
+            <div className="metric-note">Real Cancun MLDSA44Verifier · 66.7% amortized savings</div>
           </div>
 
           <div className="metric-card">
@@ -315,15 +316,15 @@ export default function App() {
           </div>
 
           <div className="metric-card">
-            <div className="metric-label">Earn &amp; Spend Split</div>
-            <div className="metric-value">0.09 / 0.01</div>
-            <div className="metric-note">External Buyer → Seller net + Verifier fee ledger</div>
+            <div className="metric-label">Hedera Earn &amp; Spend</div>
+            <div className="metric-value">0.09 / 0.01 ħ</div>
+            <div className="metric-note">External Buyer → Seller net + Verifier fee on HashScan</div>
           </div>
 
           <div className="metric-card">
             <div className="metric-label">Live Multi-Chain Proofs</div>
             <div className="metric-value">3 Networks</div>
-            <div className="metric-note">Hedera HCS · Sepolia ENSv2 · Base Sepolia EVM</div>
+            <div className="metric-note">Hedera HSCS + HCS · Sepolia ENSv2 · Base Sepolia</div>
           </div>
         </div>
       </section>
@@ -469,7 +470,19 @@ export default function App() {
                     </span>
                   </div>
                   <div className="kv-row">
-                    <span className="kv-key">Live PQ Settle Tx</span>
+                    <span className="kv-key">Hedera HSCS Settle Tx</span>
+                    <span className="kv-val">
+                      <a
+                        href={hederaDeployment.liveTransactions.settleWithPQ.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {shortHex(hederaDeployment.liveTransactions.settleWithPQ.txHash)} ↗
+                      </a>
+                    </span>
+                  </div>
+                  <div className="kv-row">
+                    <span className="kv-key">Base Sepolia Standby Tx</span>
                     <span className="kv-val">
                       <a
                         href={baseDeployment.liveTransactions.settleWithPQ.url}
@@ -484,13 +497,9 @@ export default function App() {
                     <span className="kv-key">Hedera HCS Audit Topic</span>
                     <span className="kv-val">
                       <a href={hederaHcs.hashscanTopicUrl} target="_blank" rel="noreferrer">
-                        {hederaHcs.topicId} ↗
+                        {hederaHcs.topicId} (seq #1–#5) ↗
                       </a>
                     </span>
-                  </div>
-                  <div className="kv-row">
-                    <span className="kv-key">Bilateral Guard</span>
-                    <span className="kv-val">1-Verify Amortized (&lt; threshold) · 2-of-2 Above</span>
                   </div>
                 </div>
               </div>
@@ -515,6 +524,7 @@ export default function App() {
                 <thead>
                   <tr>
                     <th>Agent Identity (ENSv2)</th>
+                    <th>Hedera Account</th>
                     <th>Role</th>
                     <th>Auth Mode</th>
                     <th>External Revenue</th>
@@ -525,6 +535,11 @@ export default function App() {
                 <tbody>
                   <tr>
                     <td className="mono">buyer.{sepoliaEns.domain}</td>
+                    <td className="mono">
+                      <a href={hederaDeployment.agents.buyer.hashscanUrl} target="_blank" rel="noreferrer">
+                        {hederaDeployment.agents.buyer.accountId} ↗
+                      </a>
+                    </td>
                     <td>Buyer</td>
                     <td>
                       <span className="badge badge-graphite">PQ_ENFORCED</span>
@@ -535,6 +550,11 @@ export default function App() {
                   </tr>
                   <tr>
                     <td className="mono">seller-pq.{sepoliaEns.domain}</td>
+                    <td className="mono">
+                      <a href={hederaDeployment.agents.sellerPq.hashscanUrl} target="_blank" rel="noreferrer">
+                        {hederaDeployment.agents.sellerPq.accountId} ↗
+                      </a>
+                    </td>
                     <td>Seller A</td>
                     <td>
                       <span className="badge badge-graphite">PQ_ENFORCED</span>
@@ -545,6 +565,11 @@ export default function App() {
                   </tr>
                   <tr>
                     <td className="mono">verifier.{sepoliaEns.domain}</td>
+                    <td className="mono">
+                      <a href={hederaDeployment.agents.verifier.hashscanUrl} target="_blank" rel="noreferrer">
+                        {hederaDeployment.agents.verifier.accountId} ↗
+                      </a>
+                    </td>
                     <td>Verifier</td>
                     <td>
                       <span className="badge badge-graphite">PQ_ENFORCED</span>
@@ -555,6 +580,7 @@ export default function App() {
                   </tr>
                   <tr>
                     <td className="mono">seller-legacy.{sepoliaEns.domain}</td>
+                    <td className="mono muted">Not Funded</td>
                     <td>Seller B</td>
                     <td>
                       <span className="badge badge-terracotta">LEGACY_ECDSA</span>
@@ -618,22 +644,30 @@ export default function App() {
                 </div>
                 <h3 className="step-title">ClassicalEscrowControl.sol</h3>
                 <div className="verdict-line breach">
-                  OUTCOME: DRAINED — 0.00005 ETH redirected directly to Attacker wallet via valid
-                  classical ECDSA signature
+                  OUTCOME: DRAINED — 0.05 HBAR (Hedera) / 0.00005 ETH (Base) redirected directly to
+                  Attacker wallet via compromised classical ECDSA signature
                 </div>
                 <div className="kv-list">
                   <div className="kv-row">
-                    <span className="kv-key">Contract</span>
+                    <span className="kv-key">Contract (Deterministic Parity)</span>
                     <span className="kv-val">
-                      {shortHex(baseDeployment.contracts.ClassicalEscrowControl)}
+                      {shortHex(hederaDeployment.contracts.ClassicalEscrowControl)}
                     </span>
                   </div>
                   <div className="kv-row">
-                    <span className="kv-key">Auth Check</span>
-                    <span className="kv-val">msg.sender == job.evaluator (ECDSA only)</span>
+                    <span className="kv-key">Hedera HSCS Drain Tx</span>
+                    <span className="kv-val">
+                      <a
+                        href={hederaDeployment.liveTransactions.classicalQDayDrain.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {shortHex(hederaDeployment.liveTransactions.classicalQDayDrain.txHash)} ↗
+                      </a>
+                    </span>
                   </div>
                   <div className="kv-row">
-                    <span className="kv-key">Live Drain Tx</span>
+                    <span className="kv-key">Base Sepolia Drain Tx</span>
                     <span className="kv-val">
                       <a
                         href={baseDeployment.liveTransactions.classicalQDayDrain.url}
@@ -654,22 +688,30 @@ export default function App() {
                 </div>
                 <h3 className="step-title">PQCommerceEscrow.sol</h3>
                 <div className="verdict-line fortress">
-                  OUTCOME: BLOCKED — Reverted with LegacyAuthorityRevoked(agentId=3, cutoverBlock)
-                  even on a fresh unused nonce (999999)
+                  OUTCOME: BLOCKED — Reverted on BOTH Hedera HSCS &amp; Base Sepolia with
+                  LegacyAuthorityRevoked() even on a fresh unused nonce (999999)
                 </div>
                 <div className="kv-list">
                   <div className="kv-row">
-                    <span className="kv-key">Contract</span>
+                    <span className="kv-key">Contract (Deterministic Parity)</span>
                     <span className="kv-val">
-                      {shortHex(baseDeployment.contracts.PQCommerceEscrow)}
+                      {shortHex(hederaDeployment.contracts.PQCommerceEscrow)}
                     </span>
                   </div>
                   <div className="kv-row">
-                    <span className="kv-key">Auth Check</span>
-                    <span className="kv-val">EXTCODEHASH + on-chain MLDSA44Verifier.verify()</span>
+                    <span className="kv-key">Hedera HSCS Reverted Tx</span>
+                    <span className="kv-val">
+                      <a
+                        href={hederaDeployment.liveTransactions.pqQDayBlocked.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {shortHex(hederaDeployment.liveTransactions.pqQDayBlocked.txHash)} ↗
+                      </a>
+                    </span>
                   </div>
                   <div className="kv-row">
-                    <span className="kv-key">Live Reverted Tx</span>
+                    <span className="kv-key">Base Sepolia Reverted Tx</span>
                     <span className="kv-val">
                       <a
                         href={baseDeployment.liveTransactions.pqQDayBlocked.url}
@@ -951,10 +993,46 @@ export default function App() {
                   <tr>
                     <td>HCS Commercial Audit Topic</td>
                     <td>Hedera Testnet (296)</td>
-                    <td className="mono">{hederaHcs.topicId}</td>
+                    <td className="mono">{hederaHcs.topicId} (seq #1–#5)</td>
                     <td>
                       <a href={hederaHcs.hashscanTopicUrl} target="_blank" rel="noreferrer">
                         HashScan ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>HSCS PQCommerceEscrow + MLDSA44Verifier</td>
+                    <td>Hedera Testnet (296)</td>
+                    <td className="mono">{shortHex(hederaDeployment.contracts.PQCommerceEscrow, 12, 8)}</td>
+                    <td>
+                      <a
+                        href={`https://hashscan.io/testnet/contract/${hederaDeployment.contracts.PQCommerceEscrow}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        HashScan ↗
+                      </a>{" "}
+                      ·{" "}
+                      <a
+                        href={hederaDeployment.liveTransactions.settleWithPQ.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Settle Tx ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3 Independent Agent Accounts</td>
+                    <td>Hedera Testnet (296)</td>
+                    <td className="mono">
+                      {hederaDeployment.agents.buyer.accountId} /{" "}
+                      {hederaDeployment.agents.sellerPq.accountId} /{" "}
+                      {hederaDeployment.agents.verifier.accountId}
+                    </td>
+                    <td>
+                      <a href={hederaDeployment.agents.sellerPq.hashscanUrl} target="_blank" rel="noreferrer">
+                        Seller Ledger ↗
                       </a>
                     </td>
                   </tr>

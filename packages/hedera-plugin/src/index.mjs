@@ -154,7 +154,7 @@ export async function createFundedHederaAgentAccount(
     const newKey = PrivateKey.generateECDSA();
     const evmAddress = `0x${newKey.publicKey.toEvmAddress()}`;
     const tx = await new AccountCreateTransaction()
-      .setECDSAKeyWithAlias(newKey)
+      .setECDSAKeyWithAlias(newKey.publicKey)
       .setInitialBalance(new Hbar(initialHbar))
       .execute(client);
     const receipt = await tx.getReceipt(client);
