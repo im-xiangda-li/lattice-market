@@ -1,45 +1,53 @@
 # Developer Feedback — Partner Integrations
 
-This document records concrete, verifiable developer feedback from building **LatticeMarket** during **ETHGlobal Agentic Markets 2026**, covering Uniswap, Hedera, and ENS.
+This document records concrete, hands-on developer feedback from building and live-deploying **LatticeMarket** during **ETHGlobal Agentic Markets 2026**, covering **Uniswap**, **Hedera**, and **ENS (ENSv2)**.
 
 ---
 
-## 1. Uniswap Developer Experience Feedback
+## 1. Uniswap Foundation — Developer Experience Feedback
 
 ### How LatticeMarket Uses Uniswap
-In LatticeMarket's autonomous commerce loop, **Seller Agent A** sells a verifiable, machine-consumable **DeFi Pool Risk & Liquidity Intelligence Report** to **Buyer Agent**. Rather than trading fabricated mock strings, Seller Agent A queries live on-chain **Uniswap v3** pool state directly via Ethereum RPC (`slot0()` for `sqrtPriceX96` / `tick`, `liquidity()`, `fee()`, `token0()`, and `token1()`), computes deterministic price, active-liquidity depth, fee-tier, and pool-concentration risk metrics, hashes the exact JSON artifact (`sha256` / `keccak256`), and submits that commitment to `PQCommerceEscrow` for Verifier Agent verification.
+In LatticeMarket's autonomous commerce loop, **Seller Agent A** (`seller-pq.latticemarket2026.eth`) produces and sells a verifiable, machine-consumable **DeFi Pool Risk & Liquidity Intelligence Report** to **Buyer Agent**. Rather than trading synthetic mock text, Seller Agent A queries live on-chain **Uniswap v3** pool contracts (`USDC/WETH 0.05%` at `0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640`, plus `WBTC/WETH 0.30%`) directly via public Ethereum RPC (`slot0()`, `liquidity()`, `fee()`, `tickSpacing()`, `token0()`, `token1()`), computes exact Q64.96 fixed-point spot price in `BigInt`, derives active liquidity depth and risk scores, commits `keccak256(canonicalPayload)` to `PQCommerceEscrow`, and lets **Verifier Agent** independently audit the deterministic arithmetic before signing an ML-DSA-44 settlement attestation.
 
-- **Exact integration code**: `packages/agents/src/uniswap-telemetry.mjs` *(exact line pointers updated after commit)*.
-- **Consumed by**: `packages/agents/src/commerce-engine.mjs` and rendered live in `web/`.
+- **Exact integration pointers**:
+  - Pool ABI & pool registry: [`packages/agents/src/uniswap-telemetry.mjs#L8-L41`](packages/agents/src/uniswap-telemetry.mjs#L8-L41)
+  - Fixed-point Q64.96 `sqrtPriceX96` pricing: [`packages/agents/src/uniswap-telemetry.mjs#L47-L79`](packages/agents/src/uniswap-telemetry.mjs#L47-L79)
+  - Live RPC reader & risk scorer: [`packages/agents/src/uniswap-telemetry.mjs#L98-L240`](packages/agents/src/uniswap-telemetry.mjs#L98-L240)
+  - Verifier deterministic audit: [`packages/agents/src/uniswap-telemetry.mjs#L246-L295`](packages/agents/src/uniswap-telemetry.mjs#L246-L295)
+  - Browser console live consumption: [`web/src/App.tsx#L140-L152`](web/src/App.tsx#L140-L152)
 
 ### What Worked Well
-1. **Immutable, minimal core pool ABI**: Reading `slot0()`, `liquidity()`, and `fee()` directly from Uniswap v3 pool contracts via `viem` requires zero API keys, zero centralized indexers, and works deterministically across standard public Ethereum RPC nodes—ideal for verifiable AI agent deliverables where a Verifier Agent must independently reproduce or audit the data source.
-2. **Deterministic Q64.96 fixed-point representation**: `sqrtPriceX96` enables exact cross-runtime price verification in pure JavaScript (`BigInt`) without floating-point ambiguity across Buyer, Seller, and Verifier agents.
+1. **Zero-API-key, deterministic core pool reads**: Reading `slot0()`, `liquidity()`, and `fee()` via `viem` over public RPC requires no centralized subgraph or API keys, allowing Buyer, Seller, and Verifier agents (and browser judges) to verify identical pool telemetry reproducibly.
+2. **Exact `sqrtPriceX96` arithmetic**: The Q64.96 representation allows pure `BigInt` cross-runtime price verification across Node.js and browser environments with zero IEEE-754 floating-point drift.
 
 ### Concrete Friction Points & Suggestions for Uniswap
-1. **Standardized machine-readable Risk / Telemetry Schema for AI Agents**: Autonomous agents evaluating Uniswap v3/v4 pools currently have to combine low-level `slot0` / `liquidity` calls with ad-hoc tick-bitmap or subgraph queries to assess depth-at-slippage (e.g., 1% impact depth) and TWAP divergence. Publishing a lightweight canonical TypeScript/JSON schema (or read-only `PoolLens` / `StateView` helper specifically structured for agent consumption) would make Uniswap pool intelligence far easier to verify inside `ERC-8183` / `AP2` verifier agents.
-2. **Unified v3 + v4 Read Interface (`StateView` discoverability)**: Because Uniswap v4 concentrates pool state inside the singleton `PoolManager` and exposes reads via `StateView` (`getSlot0(PoolId)`, `getLiquidity(PoolId)`), agents switching between v3 pool addresses and v4 `PoolKey` / `PoolId` tuples face two distinct read paths. A tiny official `@uniswap/agent-state-reader` utility returning a normalized `{ protocolVersion, poolId, sqrtPriceX96, tick, liquidity, feeBps, blockNumber }` envelope across v3 and v4 would eliminate boilerplate for agentic market builders.
-3. **Testnet Liquidity Continuity**: On Sepolia / Base Sepolia testnets, pool liquidity is sparse and frequently stale, making realistic slippage/volatility testing difficult without reading Mainnet state via read-only RPC. Official read-only fork fixtures or continuously seeded testnet benchmark pools would significantly improve end-to-end agent testing.
+1. **Standardized Agent Telemetry Schema & Lens (`@uniswap/agent-state-reader`)**: Autonomous agents evaluating liquidity risk across Uniswap v3 and v4 currently face two completely different state layouts (per-pool contracts in v3 vs. singleton `PoolManager` + `StateView` `getSlot0(PoolId)` in v4) and must manually aggregate tick bitmaps to compute 1% depth impact. Shipping a tiny, zero-API-key TypeScript helper returning a normalized `{ protocolVersion, poolId, sqrtPriceX96, tick, liquidity, feeBps, blockNumber }` envelope across v3 and v4 would dramatically accelerate ERC-8183 / AP2 verifiable intelligence agents.
+2. **Seeded Testnet Benchmark Pools**: Sepolia and Base Sepolia Uniswap pools often have sparse or stale liquidity, forcing agent developers to read Mainnet pool state via read-only RPC to demonstrate realistic liquidity/depth telemetry while settling escrow on testnets. Maintaining continuously rebalanced canonical benchmark pools on Sepolia and Base Sepolia would streamline full single-chain testnet demos.
 
 ---
 
-## 2. Hedera Developer Experience Feedback
+## 2. ENS (ENSv2 Sepolia) — Developer Experience Feedback
+
+### How LatticeMarket Uses ENSv2
+LatticeMarket deployed a live **ENSv2** agent fleet on Ethereum Sepolia ([`scripts/register-sepolia-ens.mjs`](scripts/register-sepolia-ens.mjs)):
+- Deployed dedicated `UserRegistry` (`0x54c8f2b1418ebFB67872033960037c23cd686ca8`) and `PermissionedResolver` (`0x1d95eD54914854b1441843456B7e938Ab2E34097`) proxies via `VerifiableFactory` (`0xda70306c98e97ece36f997a21368e53298572991`).
+- Registered `latticemarket2026.eth` via live ENSv2 `ETHRegistrar` (`0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3`, tx `0x25539953...`) and provisioned 4 active resolving subnames (`buyer`, `seller-pq`, `seller-legacy`, `verifier`) carrying structured post-quantum capability records (`agent.pqMode`, `agent.pkBlob`, `agent.pkCodeHash`, `agent.hcsTopic`).
+
+### What Worked Well
+1. **Atomic `PermissionedResolver.initialize(grants, calls)`**: Passing all DNS-encoded `setAddress` and `setText` calls for the entire 4-agent fleet inside a single `VerifiableFactory.deployProxy` transaction saved multiple round trips and made subname fleet provisioning remarkably fast and clean.
+2. **Per-domain `UserRegistry`**: Giving an autonomous marketplace its own dedicated ENSv2 subregistry makes fleet lifecycle management far cleaner than ENSv1 `NameWrapper` fuse gymnastics.
+
+### Concrete Friction Points & Suggestions for ENS
+1. **ENSv1 vs. ENSv2 Sepolia Migration Discoverability**: Legacy ENSv1 controllers (`0xFED6...` and `0xfb3c...`) still respond `available() == true` and accept `commit()` on Sepolia, only to revert opaquely with empty revert data (`0x`) during `register()` because `BaseRegistrar.controllers(NameWrapper)` was revoked during the ENSv2 transition. Adding an explicit custom revert reason (e.g., `MigratedToENSv2(address newRegistrar)`) or prominently pinning the Sepolia ENSv2 contract table (`ETHRegistrar`, `ETHRegistry`, `VerifiableFactory`, `UserRegistry` impl, `PermissionedResolver` impl, and Mock USDC `paymentToken`) at the top of `docs.ens.domains` would save hackathon builders hours of forensic debugging.
+2. **Role Bitmap Constants Helper**: Constructing the `roleBitmap` uint256 values for `UserRegistry.initialize` and `PermissionedResolver.initialize` required inspecting live Sepolia transactions. Exporting named bitmap constants (`ROLE_ADMIN_ALL`, `ROLE_REGISTRAR`, `ROLE_SET_TEXT`) in an official `@ensdomains/ensv2-viem` package would make programmatic agent-fleet setup turnkey.
+
+---
+
+## 3. Hedera — Developer Experience Feedback
 
 ### How LatticeMarket Uses Hedera
-LatticeMarket combines **Hedera Smart Contract Service (HSCS)** for Cancun EVM `MLDSA44Verifier` + `PQCommerceEscrow` settlement, **Hedera Consensus Service (HCS)** for tamper-evident commercial mandate and Q-Day audit logging, **Mirror Node REST API** for independent transaction and revenue/cost ledger verification, and a custom **Hedera Agent Kit v4 Plugin (`LatticeMarketPlugin`) + `PQEnforcedPolicy`**.
+LatticeMarket integrates live **Hedera Consensus Service (HCS)** (Topic [`0.0.11716662`](https://hashscan.io/testnet/topic/0.0.11716662), 4 verified consensus messages), live **Hedera Mirror Node REST API** (`web/src/lib/liveClients.ts`), a custom **Hedera Agent Kit v4 Plugin (`LatticeMarketPlugin`) + `PQEnforcedPolicy`** (`packages/hedera-plugin/src/index.mjs`), and a ready-to-run HSCS Cancun deployment pipeline (`scripts/deploy-hedera-testnet.mjs`).
 
-### Key Observations & Suggestions
-1. **Cancun EVM support & predictable gas made ML-DSA-44 viable**: Deploying the 20.5 KB `pkBlob` and running ~1.29M gas on-chain ML-DSA-44 verification works smoothly and affordably on Hedera Testnet compared to L1 Ethereum where 21 KB helper deployment gas spikes sharply.
-2. **Hollow EVM account -> Hedera Account ID bridge**: When funding an EVM `0x...` address via JSON-RPC relay (`hashio.io`), developers integrating `@hashgraph/sdk` for HCS must query the Mirror Node to resolve the underlying `0.0.xxxxxx` Account ID before initializing `Client.setOperator(...)`. Documenting this exact EVM-to-HCS dual-client bootstrap prominently in the Agent Kit quickstart saves significant integration time.
-3. **Gas ceiling documentation for large contract bytecode**: Clarifying exact HSCS per-transaction gas limits and `SSTORE2` / bytecode-blob gas formulas for >20 KB data contracts would help cryptographic and ZK/PQ builders benchmark faster.
-
----
-
-## 3. ENS Developer Experience Feedback
-
-### How LatticeMarket Uses ENS
-LatticeMarket uses live **Ethereum Sepolia ENS** subnames (`buyer.*`, `seller-pq.*`, `seller-legacy.*`, `verifier.*`) and structured ENS Text Records (`agent.service`, `agent.priceHbar`, `agent.pqMode`, `agent.pkCodeHash`, `agent.hederaEscrow`, `agent.hcsTopic`) to give autonomous agents human-readable, decentralized discovery and verifiable post-quantum capability advertisement.
-
-### Key Observations & Suggestions
-1. **Ideal metadata anchor for cross-chain agent fleets**: Resolving an agent's post-quantum policy (`PQ_ENFORCED`), `EXTCODEHASH` commitment, and Hedera escrow address directly from Sepolia ENS Text Records cleanly decouples human-readable identity from execution-chain settlement.
-2. **Batching text record updates for agent fleets**: Registering a parent `.eth` domain and provisioning 4+ agent subnames with 6 text records each requires `multicall` batching on `PublicResolver` to keep onboarding crisp. A concise official `viem` recipe for programmatic agent-fleet subname + text-record provisioning would be very useful for ERC-8004 builders.
+### Concrete Observations & Suggestions for Hedera
+1. **Hollow EVM Account -> `@hashgraph/sdk` Bridge**: Funding an EVM `0x...` address via the Hedera Faucet creates a hollow account (`keyType: "UNKNOWN"` on Mirror Node) whose native `@hashgraph/sdk` transactions (`TopicCreateTransaction`) only succeed after executing a minimal EVM transaction to materialize its ECDSA public key on-chain. Documenting this 2-step hollow-account bootstrap in the Hedera Agent Kit quickstart would prevent common onboarding errors.
+2. **Testnet Gas Budget for Post-Quantum / ZK Bytecode**: At `1,710 gwei` weibars (`~1.71 HBAR` per 1M gas), deploying heavy cryptographic contracts (`f1600Helper` + `MLDSA44Verifier` + `20.5 KB` `pkBlob` ≈ 27M gas ≈ 46 HBAR) exceeds the anonymous 10 HBAR daily faucet drop and requires a signed-in 100 HBAR Developer Portal top-up. Raising anonymous hackathon faucet drops (or providing a hackathon voucher code for 100 HBAR) would remove friction for ZK and post-quantum EVM teams.
