@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": {
+      "@pq-crypto": ["../packages/pq-crypto/src/index.mjs"],
+      "@uniswap-telemetry": ["../packages/agents/src/uniswap-telemetry.mjs"],
+      "@deployments/*": ["../deployments/*"]
+    }
+  },
+  "include": ["src"]
+}
