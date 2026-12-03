@@ -1,0 +1,27 @@
+{
+  "name": "lattice-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Post-Quantum Verifiable Agent-to-Agent Commerce Protocol (ERC-8004/8183 + AP2 + FIPS 204 ML-DSA-44 on Hedera & ENS)",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "build:contracts": "forge build --root contracts --evm-version cancun",
+    "test:contracts": "forge test --root contracts --evm-version cancun -vv",
+    "test:crypto": "node packages/pq-crypto/test/pq-crypto.test.mjs",
+    "test:agents": "node packages/agents/test/commerce-e2e.test.mjs",
+    "demo:live": "node scripts/run-live-commerce.mjs",
+    "build:web": "npm --workspace web run build"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "^2.71.0",
+    "@noble/hashes": "^1.7.2",
+    "@noble/post-quantum": "^0.4.1",
+    "viem": "^2.31.7",
+    "zod": "^3.24.2"
+  }
+}

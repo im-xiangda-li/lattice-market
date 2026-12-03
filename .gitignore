@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+.tmp/
+.env
+.env.*
+!.env.example
+contracts/out/
+contracts/out-cancun/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/evm-ml-dsa-verifier/
+contracts/lib/forge-std/
+web/dist/
+*.log
+.DS_Store
