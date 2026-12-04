@@ -3,11 +3,11 @@ import React from "react";
 export function LatticeMark({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="4.5" height="4.5" rx="1" fill="#1A1918" />
-      <rect x="16.5" y="3" width="4.5" height="4.5" rx="1" fill="#1A1918" />
-      <rect x="3" y="16.5" width="4.5" height="4.5" rx="1" fill="#1A1918" />
-      <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1" fill="#A6A096" />
-      <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1" fill="#C96E4F" />
+      <rect x="3" y="3" width="4.5" height="4.5" rx="1" fill="#09090B" />
+      <rect x="16.5" y="3" width="4.5" height="4.5" rx="1" fill="#09090B" />
+      <rect x="3" y="16.5" width="4.5" height="4.5" rx="1" fill="#09090B" />
+      <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1" fill="#D4D4D8" />
+      <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1" fill="#71717A" />
     </svg>
   );
 }

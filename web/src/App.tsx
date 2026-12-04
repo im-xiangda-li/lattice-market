@@ -282,7 +282,8 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            LatticeMarket · Built from scratch for ETHGlobal Agentic Markets 2026 · MIT License
+            LatticeMarket · Built solo by Xiangda Li (Australia · Traditional Finance &amp; Web3/AI)
+            · ETHGlobal Agentic Markets 2026 · MIT
           </span>
           <span className="mono">
             Verifier: fireblocks-labs/evm-ml-dsa-verifier@cca262b (unaudited research code)

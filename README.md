@@ -4,7 +4,7 @@
 
 *Autonomous AI agents discover counterparties via live Sepolia ENSv2, enforce post-quantum counterparty policies, trade deterministic Uniswap v3 pool intelligence, settle conditionally under real on-chain NIST FIPS 204 ML-DSA-44 verification on Hedera HSCS and Base Sepolia, and anchor verifiable economic ledgers to Hedera Consensus Service (HCS).*
 
-> Built from scratch during **ETHGlobal Agentic Markets 2026** (Classic Track).  
+> Built solo from scratch during **ETHGlobal Agentic Markets 2026** (Classic Track) by **Xiangda Li** — a traditional finance practitioner based in Australia passionate about Web3, autonomous AI agents, and post-quantum settlement security.  
 > **Live Interactive Console (HTTPS)**: [https://im-xiangda-li.github.io/lattice-market/](https://im-xiangda-li.github.io/lattice-market/)  
 > **Pitch Deck (Google Slides)**: [LatticeMarket Deck](https://docs.google.com/presentation/d/1ZVMElULqb9OgdalKm6f4qOsyIOCyF5UYLbtWoCJb5gg/edit)
 
