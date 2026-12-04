@@ -30,7 +30,10 @@ export interface LiveEnsResolution {
   priceHbar: string;
   pkBlob: string;
   pkCodeHash: string;
+  hederaAccount: string;
+  hederaPkBlob: string;
   hcsTopic: string;
+  sepoliaTxUrl?: string;
 }
 
 /**
@@ -39,7 +42,8 @@ export interface LiveEnsResolution {
  */
 export async function resolveLiveENSv2Fleet(
   resolverAddress: `0x${string}`,
-  names: string[]
+  names: string[],
+  txUrlMap?: Record<string, string>
 ): Promise<LiveEnsResolution[]> {
   const client = createPublicClient({
     chain: sepolia,
@@ -90,18 +94,43 @@ export async function resolveLiveENSv2Fleet(
 
   return Promise.all(
     names.map(async (name) => {
-      const [address, role, service, pqMode, priceHbar, pkBlob, pkCodeHash, hcsTopic] =
-        await Promise.all([
-          readAddr(name),
-          readText(name, "agent.role"),
-          readText(name, "agent.service"),
-          readText(name, "agent.pqMode"),
-          readText(name, "agent.priceHbar"),
-          readText(name, "agent.pkBlob").catch(() => ""),
-          readText(name, "agent.pkCodeHash").catch(() => ""),
-          readText(name, "agent.hcsTopic").catch(() => ""),
-        ]);
-      return { name, address, role, service, pqMode, priceHbar, pkBlob, pkCodeHash, hcsTopic };
+      const [
+        address,
+        role,
+        service,
+        pqMode,
+        priceHbar,
+        pkBlob,
+        pkCodeHash,
+        hederaAccount,
+        hederaPkBlob,
+        hcsTopic,
+      ] = await Promise.all([
+        readAddr(name),
+        readText(name, "agent.role"),
+        readText(name, "agent.service"),
+        readText(name, "agent.pqMode"),
+        readText(name, "agent.priceHbar"),
+        readText(name, "agent.pkBlob").catch(() => ""),
+        readText(name, "agent.pkCodeHash").catch(() => ""),
+        readText(name, "agent.hederaAccount").catch(() => ""),
+        readText(name, "agent.hederaPkBlob").catch(() => ""),
+        readText(name, "agent.hcsTopic").catch(() => ""),
+      ]);
+      return {
+        name,
+        address,
+        role,
+        service,
+        pqMode,
+        priceHbar,
+        pkBlob,
+        pkCodeHash,
+        hederaAccount,
+        hederaPkBlob,
+        hcsTopic,
+        sepoliaTxUrl: txUrlMap?.[name],
+      };
     })
   );
 }
@@ -109,9 +138,20 @@ export async function resolveLiveENSv2Fleet(
 export interface LiveHcsMessage {
   sequenceNumber: number;
   consensusTimestamp: string;
+  formattedUtc: string;
   runningHash: string;
   eventType: string;
   payload: Record<string, unknown>;
+}
+
+function formatConsensusUtc(ts: string): string {
+  const sec = Number(ts.split(".")[0]);
+  if (!Number.isFinite(sec) || sec <= 0) return ts;
+  const d = new Date(sec * 1000);
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
+  const ss = String(d.getUTCSeconds()).padStart(2, "0");
+  return `${hh}:${mm}:${ss} UTC`;
 }
 
 /**
@@ -134,19 +174,21 @@ export async function fetchLiveHederaHcsMessages(topicId: string): Promise<LiveH
     try {
       parsed = JSON.parse(rawStr);
     } catch {
-      // keep raw wrapper
+      // preserve raw wrapper
     }
+    const consensusTimestamp = String(m.consensus_timestamp || "");
     return {
       sequenceNumber: Number(m.sequence_number),
-      consensusTimestamp: String(m.consensus_timestamp || ""),
+      consensusTimestamp,
+      formattedUtc: formatConsensusUtc(consensusTimestamp),
       runningHash: String(m.running_hash || ""),
-      eventType: String(parsed.eventType || "AUDIT_EVENT"),
+      eventType: String(parsed.eventType || parsed.type || "AUDIT_EVENT"),
       payload: parsed,
     };
   });
 }
 
-export function shortHex(val: string | undefined, head = 10, tail = 6): string {
+export function shortHex(val: string | undefined, head = 8, tail = 6): string {
   if (!val) return "—";
   if (val.length <= head + tail + 3) return val;
   return `${val.slice(0, head)}…${val.slice(-tail)}`;
