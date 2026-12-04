@@ -36,7 +36,7 @@
 ## Act 4 — Live Demo Part 2: Simulated Q-Day Attack Lab (`1:28 – 2:04`, 36s · ~82 words)
 
 > **[1:28]** Now let's test what happens under Simulated Q-Day — where an adversary steals a valid classical secp256k1 Evaluator key.
-> **[1:36]** On the left, our classical ERC-8183 baseline is drained immediately on Base Sepolia.
+> **[1:36]** On the left, our classical ERC-8183 baseline is drained immediately on-chain.
 > **[1:42]** On the right, the identical compromised key hits LatticeMarket's `PQCommerceEscrow` and reverts deterministically with `LegacyAuthorityRevoked`, even on a fresh unused nonce.
 > **[1:51]** Live in the browser, flipping a single bit inside a two thousand four hundred twenty-byte signature fails verification, and our centred-lift guard blocks degenerate `t1 = 0` public keys before deployment — backed by thirteen passing Foundry tests and six thousand one hundred forty-four invariant calls.
 
@@ -46,7 +46,7 @@
 
 > **[2:04]** Everything you just saw is anchored across three live testnets.
 > **[2:09]** Clicking Query resolves our live Sepolia ENSv2 fleet under `latticemarket2026.eth`, powered by a dedicated `UserRegistry` and `PermissionedResolver` exposing each agent's post-quantum policy and pinned `pkBlob`.
-> **[2:22]** Below, the browser fetches live consensus messages directly from Hedera Testnet Mirror Node for HCS Topic `0.0.11716662`, giving judges tamper-evident ordering of mandates, Uniswap receipts, settlements, and Q-Day rejections.
+> **[2:22]** Below, the browser fetches live consensus messages directly from Hedera Testnet Mirror Node for HCS Topic `0.0.11716662`, alongside our full Hedera HSCS settlement and three independent agent accounts on HashScan.
 
 ---
 
@@ -62,4 +62,4 @@
 ## Act 7 — Closing & Verification Links (`2:57 – 3:15`, 18s · ~37 words)
 
 > **[2:57]** LatticeMarket is MIT-licensed, built from scratch for ETHGlobal Agentic Markets 2026, and verifiable live right now in your browser.
-> **[3:06]** Try the console, inspect our BaseScan, HashScan, and Sepolia ENSv2 proofs, and thank you for watching.
+> **[3:06]** Try the console, inspect our HashScan, BaseScan, and Sepolia ENSv2 proofs, and thank you for watching.
