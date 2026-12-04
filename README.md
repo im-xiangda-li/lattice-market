@@ -131,7 +131,5 @@ npm run build:web
 - [Autonomous Agent Revenue & Cost Ledger](docs/ECONOMIC-LEDGER.md)
 - [Research & Competitive Landscape](docs/RESEARCH-LANDSCAPE.md)
 - [Product Requirements & Hedera Impact (PRD)](docs/PRD.md)
-- [3:15 Demo Voiceover Script](docs/DEMO-VOICEOVER-SCRIPT.md)
 - [Partner Developer Feedback](FEEDBACK.md)
-- [AI Tooling Disclosure](AI-USAGE.md)
 - [MIT License](LICENSE)
