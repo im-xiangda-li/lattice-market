@@ -18,7 +18,7 @@ All project-specific code, tests, and documentation in this repository were writ
 | Contract Tests & Scripts | `contracts/test/*.t.sol`, `contracts/script/*.s.sol` | Authored lifecycle, Q-Day adversary, and invariant test suites | Executed via `forge test --evm-version cancun -vv` |
 | Pure-JS PQ Crypto | `packages/pq-crypto/*` | Implemented FIPS 204 ML-DSA-44 keygen wrapper, `SAFETY.md` §3.1 degeneracy check, and pure-JS `pkBlob` expansion | Verified against `@noble/post-quantum` and on-chain `MLDSA44Verifier.sol` |
 | Agent Runtime & Hedera Plugin | `packages/agents/*`, `packages/hedera-plugin/*` | Built deterministic Buyer, Seller A/B, Verifier, Q-Day simulator, and Hedera Agent Kit v4 plugin/policy | Verified end-to-end against live Hedera Testnet (`296`), Sepolia ENS, and Base Sepolia (`84532`) |
-| Web Verification Console | `web/*` | Built static monochrome bright console for GitHub Pages | Built with Vite + visually verified in headless Chromium |
+| Web Verification Console | `web/src/components/*`, `web/src/lib/*`, `web/src/styles.css` | Built modular monochrome editorial console (live topology, policy toggle, interactive Q-Day workbench, 2,420 B ML-DSA-44 bit-flip inspector, live ENSv2 + HCS proof explorer) | Typechecked (`tsc --noEmit`), built with Vite, and visually QA'd on desktop (1440×900) and mobile (390×844) in Playwright Chromium |
 | Specs & Documentation | `README.md`, `docs/*`, `FEEDBACK.md` | Drafted English technical documentation from approved design artifacts | Audited for zero fabricated claims, explicit TCB honesty, and exact live transaction hashes |
 
 ## 3. External Open-Source Dependencies (Not Written During Hackathon)

@@ -2,11 +2,27 @@
 
 **Post-Quantum Verifiable Agent-to-Agent Commerce Protocol**
 
-*Autonomous AI agents discover counterparties via live Sepolia ENSv2, negotiate commercial terms, trade deterministic Uniswap v3 pool intelligence, settle conditionally under real on-chain NIST FIPS 204 ML-DSA-44 verification on Hedera HSCS and Base Sepolia, and publish verifiable economic ledgers to Hedera Consensus Service (HCS).*
+*Autonomous AI agents discover counterparties via live Sepolia ENSv2, enforce post-quantum counterparty policies, trade deterministic Uniswap v3 pool intelligence, settle conditionally under real on-chain NIST FIPS 204 ML-DSA-44 verification on Hedera HSCS and Base Sepolia, and anchor verifiable economic ledgers to Hedera Consensus Service (HCS).*
 
 > Built from scratch during **ETHGlobal Agentic Markets 2026** (Classic Track).  
 > **Live Interactive Console (HTTPS)**: [https://im-xiangda-li.github.io/lattice-market/](https://im-xiangda-li.github.io/lattice-market/)  
 > **Pitch Deck (Google Slides)**: [LatticeMarket Deck](https://docs.google.com/presentation/d/1ZVMElULqb9OgdalKm6f4qOsyIOCyF5UYLbtWoCJb5gg/edit)
+
+---
+
+## Interactive Console Preview
+
+![LatticeMarket Commerce Studio — Live Agent Topology, Gas Amortization, and Atomic Settlement](docs/assets/console-commerce-studio.png)
+
+| Simulated Q-Day Attack Workbench & 2,420 B Signature Bit-Flip Inspector | Live Multi-Chain Proof Explorer (Sepolia ENSv2 + Hedera HCS) |
+| :---: | :---: |
+| ![Q-Day Attack Workbench](docs/assets/console-qday-workbench.png) | ![Multi-Chain Proofs](docs/assets/console-multichain-proofs.png) |
+
+### 60-Second Judge Walkthrough (Zero Wallet Friction, Pure Browser Cryptography)
+
+1. **Commerce Studio** — Click **`Run Live Commerce Cycle`** to execute real pure-JS FIPS 204 ML-DSA-44 key generation, `SAFETY.md §3.1` degeneracy screening, AP2 mandate signing (`0 gas`), and live Ethereum Mainnet Uniswap v3 pool queries (`USDC/WETH 0.05%` or `WBTC/WETH 0.30%`). Toggle **`PQEnforcedPolicy: ON / OFF`** to watch Buyer Agent switch between rejecting and routing to cheaper legacy ECDSA `seller-legacy`, and click any topology node to inspect live addresses and hashes.
+2. **Q-Day Attack Lab** — Click **`Fire Compromised secp256k1 Key`** to watch the identical stolen classical Evaluator key drain `ClassicalEscrowControl.sol` while reverting deterministically in `PQCommerceEscrow.sol` (`LegacyAuthorityRevoked`). Click **any byte** inside the live 2,420-byte ML-DSA-44 hex grid to flip 1 bit and watch browser FIPS 204 verification fail in ~2–4 ms.
+3. **Multi-Chain Proofs** — Click **`Query Sepolia ENSv2 Live`** to resolve `latticemarket2026.eth` subnames directly against our deployed ENSv2 `PermissionedResolver`, and expand any message (`#1–#5`) streamed live from Hedera Testnet Mirror Node for HCS Topic `0.0.11716662`.
 
 ---
 
@@ -21,8 +37,8 @@ Because autonomous AI agents transact continuously without human confirmation, a
 1. **Amortized Post-Quantum Identity (`contracts/src/AgentIdentityRegistry.sol`)**: Each agent deploys its expanded FIPS 204 ML-DSA-44 public key (`pkBlob`, 20,545 B) **once** as immutable contract bytecode and pins its `EXTCODEHASH`. Irreversible migration from `LEGACY_ECDSA` to `PQ_ENFORCED` requires an on-chain ML-DSA-44 Proof-of-Possession signature (`~1.39M gas`).
 2. **Conditional Agent Commerce Escrow (`contracts/src/PQCommerceEscrow.sol`)**: Implements an ERC-8183-aligned job state machine (`NONE -> FUNDED -> DELIVERED -> SETTLED | REJECTED | EXPIRED`) bound to AP2 commercial mandate hashes. Off-chain negotiation and delivery receipts sign in pure JS (`~2.5 ms`, `0 gas`), while on-chain `settleWithPQ()` enforces real on-chain `MLDSA44Verifier.verify()` (**`1,514,619 gas` on Hedera HSCS**, **66.7% cheaper than naive 3-verify**), automatically splitting funds into **external Seller revenue (`0.10 HBAR`)** and **Verifier verification cost (`0.01 HBAR`)** (`+0.09 HBAR` net to Seller A) while emitting `AgentLedgerEntry`.
 3. **Full Multi-Service Hedera Architecture (HSCS + HCS + Mirror Node + Agent Kit v4 Plugin/Policy + 3 Independent Accounts)**:
-   - **HSCS (Cancun EVM)**: Hosts `f1600Helper`, `MLDSA44Verifier`, `AgentIdentityRegistry`, `PQCommerceEscrow`, `ClassicalEscrowControl`, and both `sellerPkBlob` & `verifierPkBlob` (with deterministic address parity across Hedera Testnet & Base Sepolia!).
-   - **3 Independent External Hedera Agent Accounts**: Buyer (`0.0.11720290`), Seller A (`0.0.11720291`), and Verifier (`0.0.11720292`) — verifiable directly on HashScan!
+   - **HSCS (Cancun EVM)**: Hosts `f1600Helper`, `MLDSA44Verifier`, `AgentIdentityRegistry`, `PQCommerceEscrow`, `ClassicalEscrowControl`, and both `sellerPkBlob` & `verifierPkBlob` (with deterministic address parity across Hedera Testnet & Base Sepolia).
+   - **3 Independent External Hedera Agent Accounts**: Buyer (`0.0.11720290`), Seller A (`0.0.11720291`), and Verifier (`0.0.11720292`) — verifiable directly on HashScan.
    - **HCS (Consensus Service)**: Immutable commercial audit Topic [`0.0.11716662`](https://hashscan.io/testnet/topic/0.0.11716662) with 5 Mirror-Node-verified consensus messages (`seq #1–#5`).
    - **Hedera Agent Kit v4**: Reusable `LatticeMarketPlugin` + `PQEnforcedPolicy` in `packages/hedera-plugin/src/index.mjs`.
 4. **Live Ethereum Sepolia ENSv2 Agent Fleet (`latticemarket2026.eth`)**: Registered on live **ENSv2 Sepolia** (`ETHRegistrar` `0xf633e7fc...`) with a dedicated `UserRegistry` + `PermissionedResolver` serving 4 active subnames (`buyer`, `seller-pq`, `seller-legacy`, `verifier`) carrying live `agent.pqMode`, `agent.hederaAccount`, `agent.escrowHedera`, `agent.hederaPkBlob`, and `agent.hcsTopic` text records.
@@ -62,7 +78,7 @@ Because autonomous AI agents transact continuously without human confirmation, a
 
 ### ENS (ENSv2 Sepolia) Integration
 - **Live ENSv2 `VerifiableFactory` (`UserRegistry` + `PermissionedResolver`) & 4 Subnames Provisioning**: [`scripts/register-sepolia-ens.mjs`](scripts/register-sepolia-ens.mjs), [`scripts/update-ensv2-hedera-records.mjs`](scripts/update-ensv2-hedera-records.mjs)
-- **Live Browser ENSIP-10 `resolve()` Fleet Client**: [`web/src/lib/liveClients.ts#L31-L101`](web/src/lib/liveClients.ts#L31-L101)
+- **Live Browser ENSIP-10 `resolve()` Fleet Client**: [`web/src/lib/liveClients.ts#L31-L120`](web/src/lib/liveClients.ts#L31-L120)
 
 ---
 
